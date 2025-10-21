@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Netflix 2025 Remix</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --red:#E50914;
+      --red-strong:#e10b18;
+      --bg:#0b0b12;          /* #0B0B12 pour une base sombre violette */
+      --ink:#ffffff;
+      --ink-dim:#aaaaaa;
+      --ink-soft:#dddddd;
+      --glass: rgba(20,20,24,.6);
+      --radius: 12px;
+      --maxw: 1200px;
+      --gap: 24px;           /* 8pt rule friendly (multiples de 8) */
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(1200px 600px at 20% 10%, rgba(229,9,20,.22), transparent 60%),
+                  radial-gradient(1000px 500px at 80% 0%, rgba(120,0,60,.25), transparent 55%),
+                  var(--bg);
+      line-height:1.6;
+    }
+
+    .container{
+      width: 100%;
+      max-width: var(--maxw);
+      margin-inline: auto;
+      padding-inline: clamp(16px, 4vw, 24px);
+    }
+
+    /* NAVBAR */
+    .navbar{
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(8px);
+      background: linear-gradient(to bottom, rgba(0,0,0,.55), rgba(0,0,0,.15));
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .nav-inner{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .logo{
+      font-family: "Bebas Neue", Impact, sans-serif;
+      font-size: clamp(28px, 3.2vw, 36px);
+      letter-spacing: 0.5px;
+      color: var(--red);
+      margin:0;
+      user-select:none;
+    }
+    .signin{
+      appearance: none;
+      border: 0;
+      color: #fff;
+      background: var(--red);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .12s ease, filter .12s ease, background .2s ease;
+    }
+    .signin:hover{ background: var(--red-strong); transform: translateY(-1px); }
+    .signin:active{ transform: translateY(0); filter: brightness(.95); }
+
+    /* HERO */
+    .hero{
+      padding: clamp(48px, 8vw, 88px) 0;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: clamp(16px, 4vw, 40px);
+      align-items: center;
+    }
+    .title{
+      font-family: "Bebas Neue", Impact, sans-serif;
+      font-size: clamp(40px, 6.2vw, 72px);
+      line-height: 1.05;
+      margin: 0 0 16px;
+      letter-spacing: .5px;
+      text-shadow: 0 4px 28px rgba(229,9,20,.22);
+    }
+    .subtitle{
+      margin: 0 0 24px;
+      font-size: clamp(16px, 2.2vw, 22px);
+      color: var(--ink-soft);
+    }
+
+    .cta-wrap{
+      display:flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      padding: 12px;
+      border-radius: var(--radius);
+      max-width: 640px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.2);
+    }
+    .input{
+      flex:1 1 280px;
+      display:flex;
+      align-items:center;
+      gap: 8px;
+      background:#fff;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .input input{
+      width:100%;
+      border:0;
+      outline:0;
+      font-size:16px;
+      padding: 6px 2px;
+    }
+    .btn{
+      appearance:none;
+      border:0;
+      background: var(--red);
+      color:#fff;
+      padding: 14px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      letter-spacing:.2px;
+      cursor:pointer;
+      min-width: 180px;
+      transition: transform .12s ease, box-shadow .2s ease, background .2s ease;
+      box-shadow: 0 10px 24px rgba(229,9,20,.35);
+    }
+    .btn:hover{ background: var(--red-strong); transform: translateY(-1px); }
+    .btn:active{ transform: translateY(0); box-shadow: 0 6px 14px rgba(229,9,20,.28); }
+
+    .hero-art{
+      aspect-ratio: 16/11;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.08);
+      background:
+        radial-gradient(220px 120px at 30% 35%, rgba(229,9,20,.25), transparent 60%),
+        radial-gradient(320px 200px at 70% 65%, rgba(120,0,60,.35), transparent 60%),
+        linear-gradient(135deg, #121219, #0b0b12 60%);
+      position: relative;
+      overflow:hidden;
+      box-shadow: 0 18px 60px rgba(0,0,0,.35);
+    }
+    .hero-art:after{
+      content:"";
+      position:absolute; inset:0;
+      background: radial-gradient(600px 220px at 50% 0%, rgba(255,255,255,.06), transparent 60%);
+      mix-blend-mode: screen;
+      pointer-events:none;
+    }
+
+    /* SECTION WATCH */
+    section.watch{
+      padding: clamp(32px, 6vw, 64px) 0 clamp(48px, 8vw, 88px);
+    }
+    .watch h2{
+      margin:0 0 12px;
+      font-size: clamp(22px, 3.2vw, 28px);
+    }
+    .watch p{
+      margin:0;
+      color: var(--ink-soft);
+      max-width: 720px;
+    }
+
+    /* FOOTER */
+    footer{
+      padding: 40px 0 56px;
+      color: var(--ink-dim);
+      border-top: 1px solid rgba(255,255,255,.08);
+      background: linear-gradient(to top, rgba(0,0,0,.35), transparent);
+    }
+    footer a{ color: var(--ink-dim); text-decoration: none; }
+    footer a:hover{ text-decoration: underline; }
+
+    /* RESPONSIVE */
+    @media (max-width: 980px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .hero-art{ order: -1; }
+      .btn{ width:100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <h1 class="logo" aria-label="Netflix">NETFLIX</h1>
+      <button class="signin" type="button" aria-label="Se connecter">Se connecter</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h2 class="title">Unlimited stories. One destination.</h2>
+          <p class="subtitle">Stream anywhere. Cancel anytime.</p>
+
+          <form class="cta-wrap" onsubmit="event.preventDefault(); document.getElementById('register').showModal();">
+            <label class="input" for="email">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#666" aria-hidden="true">
+                <path d="M4 4h16a2 2 0 0 1 2 2v.3l-10 6.25L2 6.3V6a2 2 0 0 1 2-2Zm18 5.17V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.17l9.4 5.88a2 2 0 0 0 2.2 0L22 9.17Z"/>
+              </svg>
+              <input id="email" type="email" placeholder="Adresse e-mail" required />
+            </label>
+            <button class="btn" type="submit">Get Started →</button>
+          </form>
+        </div>
+
+        <div class="hero-art" role="img" aria-label="Mise en avant visuelle Netflix 2025"></div>
+      </div>
+    </section>
+
+    <!-- SECTION WATCH -->
+    <section class="watch">
+      <div class="container">
+        <h2>Watch on your TV, tablet, or phone.</h2>
+        <p>Profite d’une expérience fluide sur tous tes appareils — TV, smartphone, tablette ou ordinateur portable. Télécharge pour regarder hors ligne et reprends où tu t’es arrêté.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>Des questions ? <a href="#" aria-label="N
